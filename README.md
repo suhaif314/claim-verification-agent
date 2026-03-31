@@ -1,3 +1,4 @@
+```markdown
 # Myth or Fact? — Claim Verification Agent
 
 An AI-powered **claim verification agent** built with **Google ADK**, **Gemini**, and deployed on **Cloud Run**.
@@ -133,3 +134,280 @@ Verdict Agent
    ▼
 Final Response:
 FACT / MYTH / PARTIALLY TRUE
+```
+
+---
+
+## Tech Stack
+
+- **Python**
+- **Google ADK**
+- **Gemini**
+- **Google Cloud Run**
+- **Google Cloud Logging**
+- **LangChain Community Tools**
+- **WikipediaQueryRun**
+- **WikipediaAPIWrapper**
+- **dotenv**
+
+---
+
+## Repository Structure
+
+```text
+.
+├── agent.py
+├── __init__.py
+├── requirements.txt
+├── README.md
+├── .env
+└── screenshots/
+```
+
+---
+
+## Core ADK Components Used
+
+This project uses the original ADK architecture style:
+
+- `Agent`
+- `SequentialAgent`
+- `ToolContext`
+- `LangchainTool`
+
+### Agents Included
+
+- **Root Agent**  
+  Greets the user, accepts input, and routes the workflow
+
+- **Research Agent**  
+  Uses Wikipedia to gather evidence for the claim
+
+- **Verdict Agent**  
+  Classifies the claim and formats the final answer
+
+---
+
+## Example Prompts
+
+You can test the agent using prompts like:
+
+- `Humans only use 10% of their brain.`
+- `Goldfish have a 3-second memory.`
+- `The Great Wall of China is visible from space.`
+- `Lightning never strikes the same place twice.`
+- `Bats are blind.`
+- `Cracking your knuckles causes arthritis.`
+
+---
+
+## Example Output Format
+
+```text
+🔎 CLAIM: Humans only use 10% of their brain.
+
+🏷️ VERDICT: ❌ MYTH
+
+📖 EXPLANATION:
+Neuroscience research and brain imaging studies show that humans use many parts of the brain throughout the day. While not all regions are equally active at once, the claim that only 10% is used is not scientifically supported.
+
+💡 DID YOU KNOW:
+Although the brain is only about 2% of body weight, it consumes around 20% of the body’s energy.
+```
+
+---
+
+## Deployment
+
+This agent is deployed on **Google Cloud Run**.
+
+### Live Endpoint
+
+https://claim-verification-agent-401541357067.europe-west1.run.app/
+
+---
+
+## How to Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone <your-repo-link>
+cd <your-repo-folder>
+```
+
+### 2. Create virtual environment
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+On Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file:
+
+```env
+MODEL=gemini-2.0-flash
+```
+
+### 5. Run locally
+
+Use the ADK/local serving setup you configured for your project.
+
+---
+
+## Cloud Run Deployment Steps
+
+Below is a general deployment flow used for this project.
+
+### 1. Build container image
+
+```bash
+gcloud builds submit --tag gcr.io/PROJECT_ID/claim-verification-agent
+```
+
+### 2. Deploy to Cloud Run
+
+```bash
+gcloud run deploy claim-verification-agent \
+  --image gcr.io/PROJECT_ID/claim-verification-agent \
+  --platform managed \
+  --region europe-west1 \
+  --allow-unauthenticated
+```
+
+### 3. Get deployed service URL
+
+```bash
+gcloud run services describe claim-verification-agent \
+  --region europe-west1 \
+  --format='value(status.url)'
+```
+
+---
+
+## How This Meets the Challenge Criteria
+
+### Requirement: Implemented using ADK
+✅ Yes  
+Built using `google.adk` with ADK-native agent structure.
+
+### Requirement: Uses Gemini
+✅ Yes  
+Gemini is used as the inference model for all agent reasoning.
+
+### Requirement: Performs one simple capability
+✅ Yes  
+The chosen capability is **claim verification/classification**.
+
+### Requirement: Accepts input and returns response
+✅ Yes  
+The deployed service accepts a claim and returns a structured verdict.
+
+### Requirement: Hosted on Cloud Run
+✅ Yes  
+Live deployment available at the Cloud Run URL above.
+
+---
+
+## Screenshots
+
+Add your screenshots inside a `screenshots/` folder and reference them here.
+
+### Suggested screenshots to include
+
+- Home / API response screenshot
+- Cloud Run deployment screenshot
+- Example input/output screenshot
+- Logs screenshot from Cloud Logging
+- Terminal deployment screenshot
+
+### Example markdown references
+
+```markdown
+![Cloud Run Deployment](screenshots/cloud-run-deployment.png)
+![Example Response](screenshots/example-response.png)
+![Cloud Logging](screenshots/cloud-logging.png)
+```
+
+---
+
+## PPT / Presentation Reference
+
+If you have prepared a PPT for this project, you can add it to the repository and link it here.
+
+### Suggested section
+
+```markdown
+## Presentation Deck
+
+Project PPT: [View Presentation](./docs/Myth_or_Fact_Presentation.pptx)
+```
+
+Or if hosted externally:
+
+```markdown
+## Presentation Deck
+
+Project PPT: [View Presentation](https://your-ppt-link-here)
+```
+
+---
+
+## References
+
+### Challenge Track
+**Track 1 — Build and deploy AI agents using Gemini, ADK, and Cloud Run**
+
+### Codelabs
+- Build and deploy an ADK agent on Cloud Run
+- Building AI Agents with ADK: The Foundation
+
+### Optional Skills Lab
+- Connect to Remote Agents with ADK and the Agent2Agent (A2A) SDK
+
+---
+
+## Submission Context
+
+This project was built for:
+
+**Hack2Skill organized challenges on GenAI Academy APAC Edition**  
+**Cohort 1 Challenge**  
+**Track 1 — Build and deploy AI agents using Gemini, ADK, and Cloud Run**
+
+---
+
+## Future Improvements
+
+- Add confidence scoring
+- Support multiple knowledge sources
+- Add citation formatting
+- Add custom UI frontend
+- Expand beyond Wikipedia into general fact-check pipelines
+
+---
+
+## Author
+
+Add your name, GitHub, and contact details here.
+
+```markdown
+## Author
+N Mohammed Sohaib  
+GitHub: https://github.com/suhaif314
+```
+
