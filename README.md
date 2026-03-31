@@ -1,4 +1,4 @@
-```markdown
+
 # Myth or Fact? — Claim Verification Agent
 
 An AI-powered **claim verification agent** built with **Google ADK**, **Gemini**, and deployed on **Cloud Run**.
@@ -134,7 +134,7 @@ Verdict Agent
    ▼
 Final Response:
 FACT / MYTH / PARTIALLY TRUE
-```
+
 
 ---
 
